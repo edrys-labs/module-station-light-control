@@ -1,9 +1,11 @@
-version: '3'
-
 services:
   station-lights-server:
-    build: 
+    build:
       context: ./station-lights-server
     container_name: station-lights-server
     ports:
-      - "3000:3000"
+      # only reachable from this machine, where the station's browser runs
+      - "127.0.0.1:3000:3000"
+    environment:
+      # pages allowed to call the server; '*' for any (e.g. a self-hosted module)
+      - ALLOWED_ORIGINS=https://edrys-labs.github.io

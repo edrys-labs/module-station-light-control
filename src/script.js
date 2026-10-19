@@ -28,8 +28,9 @@ let lastAttempt = 0;
 Edrys.onReady(() => {
   config = readConfig();
 
-  // Generate a unique ID for this station instance
-  stationId = Edrys.username + "-" + Edrys.class_id + "-" + Date.now();
+  // Stable across reloads (a station's username is its unique name), so the
+  // server does not mistake the previous page load for a station that left
+  stationId = Edrys.username + "-" + Edrys.class_id;
 
   sync();
   Edrys.onUpdate(sync);
@@ -104,6 +105,8 @@ async function sync() {
     }
     lightOn = wanted;
     error = null;
+    // tell the server at once, so it can turn the light off if the station goes away now
+    sendHeartbeat();
   } catch (e) {
     error =
       `Could not switch the light: the light server at ${config.serverUrl} ` +

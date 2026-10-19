@@ -3,6 +3,10 @@ name: Docker Build and Publish
 on:
   push:
     branches: "main"
+    # only rebuild the image when the server changes
+    paths:
+      - "station-lights-server/**"
+      - ".github/workflows/docker-publish.yml"
 
 jobs:
   build-and-push:
@@ -30,4 +34,6 @@ jobs:
           context: ./station-lights-server
           file: ./station-lights-server/Dockerfile
           push: true
-          tags: edryslabs/station-lights-server:latest
+          tags: |
+            edryslabs/station-lights-server:latest
+            edryslabs/station-lights-server:${{ github.sha }}
