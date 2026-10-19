@@ -9,26 +9,34 @@
       name="description"
       content="A module to control lights in a station based on user presence."
     />
-    <meta name="show-in" content="station" />
-    <meta 
-      name="module-config" 
+    <meta name="show-in" content="station, station-only" />
+    <meta
+      name="module-config"
       content="{
         'stationConfig': {
           'lightIp': {
-            'type': string,
-            'hint': 'Light IP address',
+            'type': 'text',
+            'hint': 'IP address of the Elgato light, e.g. 192.168.1.100'
           },
-        },
-      }" 
+          'serverUrl': {
+            'type': 'text',
+            'hint': 'Light server on this station, default http://localhost:3000'
+          },
+          'brightness': {
+            'type': 'number',
+            'hint': 'Brightness when on, 0-100, default 50'
+          },
+          'temperature': {
+            'type': 'number',
+            'hint': 'Colour temperature in Elgato units, 143-344, default 213'
+          }
+        }
+      }"
     />
 
     <title>Station Light Control</title>
 
     <script src="https://edrys-labs.github.io/module/edrys.js"></script>
-    <script
-      defer
-      src="https://edrys-labs.github.io/module/vendor/alpine.min.js"
-    ></script>
     <link
       rel="stylesheet"
       href="https://edrys-labs.github.io/module/vendor/water.min.css"
@@ -45,20 +53,23 @@
   </head>
 
   <body>
-    <div class="container">
-      <div class="status-card">
-        <div class="status-row">
-          <div class="label">Users in Station:</div>
-          <div class="value" id="users-num">0</div>
-        </div>
-        <div class="status-row">
-          <div class="label">Light:</div>
-          <div class="value">
-            <span id="light-status" class="light-indicator off">OFF</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <header class="header">
+      <span class="title">
+        <span class="oi" data-glyph="lightbulb" aria-hidden="true"></span>
+        Station light
+      </span>
+      <span class="status">
+        <span class="label">Light</span>
+        <span id="light-status" class="badge wait" role="status">connecting…</span>
+      </span>
+    </header>
+
+    <p class="count">
+      <span id="users-num">–</span>
+      <span id="users-label">users in this station</span>
+    </p>
+
+    <p id="message" class="message" role="alert" hidden></p>
 
     <script src="./src/script.js"></script>
   </body>
