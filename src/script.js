@@ -23,7 +23,10 @@ Edrys.onReady(async () => {
     checkUsersInStation();
   }, 2000);
 
-  startHeartbeat();
+  // Only the station talks to the light server; other roles just show the state
+  if (Edrys.role === "station") {
+    startHeartbeat();
+  }
 
   document.getElementById("light-status").className = "light-indicator off";
 });
@@ -60,14 +63,11 @@ async function sendHeartbeat() {
 }
 
 checkUsersInStation = () => {
-  if (Edrys.liveUser.room.startsWith("Station")) {
+  const room = Edrys.liveUser.room;
+  if (room.startsWith("Station")) {
+    // Users in this station's room, not in any station, and not the station itself
     const currentStationUsers = Object.values(Edrys.liveClass.users).filter(
-      (user) => {
-        return (
-          !user.displayName.startsWith("Station") &&
-          user.room.startsWith("Station")
-        );
-      }
+      (user) => user.room === room && user.role !== "station"
     );
 
     const currentCount = currentStationUsers.length;
@@ -104,6 +104,10 @@ async function setLightState(on) {
   const indicator = document.getElementById("light-status");
   indicator.innerText = on ? "ON" : "OFF";
   indicator.className = on ? "light-indicator on" : "light-indicator off";
+
+  if (Edrys.role !== "station") {
+    return;
+  }
 
   try {
     await fetch("http://localhost:3000/api/light", {
