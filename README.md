@@ -4,7 +4,7 @@ An Edrys module that switches an Elgato light in a station on while users are in
 station's room the light goes on, and when the last one leaves it goes off. If the station window is closed while the
 light is on, the light server switches it off after about 15–25 seconds.
 
-![Screenshot](screenshot.png)
+![The station's view: the light is on, one user in the station](screenshot.png)
 
 To add the module to your Edrys class, import the following URL:
 
@@ -26,6 +26,8 @@ fix. A failed switch is retried every 5 seconds, so the light catches up once th
 
 The module is meant for the station only (`show-in`: `station, station-only`). If a teacher shows it to other roles
 as well, they only see the user count; only the station talks to the light server.
+
+The module follows the classroom's light or dark theme (the operating system's when opened on its own).
 
 ## Setup
 

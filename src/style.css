@@ -1,62 +1,45 @@
+/* Colours, fonts, the toolbar and the status pill come from edrys-module.css,
+   in the classroom's light or dark theme. */
+
 html > body {
   max-width: 100%;
   margin: 0;
-  padding: 0.5rem 1rem;
+  padding: 0;
 }
 
-.header {
-  display: flex;
-  flex-wrap: wrap;
+main {
+  padding: 16px 18px;
+}
+
+.edrys-toolbar .label {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.title {
-  font-size: 1.4em;
-  line-height: 1;
-}
-
-/* inherit: water.css has a light and a dark variant, a fixed grey would
-   be unreadable in one of them */
-.status {
-  font-size: small;
-  color: inherit;
-}
-.status > .label {
-  opacity: 0.7;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-weight: bold;
-  color: #fff;
-}
-.badge.on {
-  background-color: #1f7a45;
-}
-/* a light that is off is the idle state, not an error */
-.badge.off,
-.badge.wait {
-  background-color: #6b6b6b;
-}
-.badge.error {
-  background-color: #b8384a;
+  gap: 6px;
+  color: var(--edrys-muted);
 }
 
 .count {
-  margin: 0.5rem 0;
+  margin: 0;
+  color: var(--edrys-text);
 }
 #users-num {
-  font-size: 1.4em;
-  font-weight: bold;
+  color: var(--edrys-heading);
+  font-size: 22px;
+  font-weight: 700;
 }
 
+/* a note to this role, or why the switch failed (.error) */
 .message {
-  margin: 0.5rem 0;
-  padding: 0.5rem 0.75rem;
-  border-left: 4px solid #b8384a;
-  border-radius: 6px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--edrys-line);
+  border-radius: 8px;
+  background: var(--edrys-footer);
+  color: var(--edrys-text);
+  font-size: 13px;
+}
+.message.error {
+  border-color: transparent;
+  background: var(--edrys-error-pill);
+  color: var(--edrys-on-error-pill);
 }

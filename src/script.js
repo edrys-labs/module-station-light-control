@@ -134,7 +134,7 @@ function render(count) {
     );
   } else if (error) {
     showBadge("error", "error");
-    showMessage(error);
+    showMessage(error, true);
   } else if (lightOn === null) {
     showBadge("wait", "switching…");
     showMessage("");
@@ -144,14 +144,17 @@ function render(count) {
   }
 }
 
+// state: "on", "off", "wait" or "error"; a light that is off is the idle
+// state, not an error
 function showBadge(state, text) {
-  lightStatus.className = "badge " + state;
+  lightStatus.className = "edrys-pill " + (state === "on" ? "ok" : state === "error" ? "error" : "");
   lightStatus.textContent = text;
 }
 
-function showMessage(text) {
+function showMessage(text, isError = false) {
   message.textContent = text;
   message.hidden = !text;
+  message.classList.toggle("error", isError);
 }
 
 // Send heartbeats to the server (to keep track of active stations)

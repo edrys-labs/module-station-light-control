@@ -43,6 +43,10 @@
     />
     <link
       rel="stylesheet"
+      href="https://edrys-labs.github.io/module/edrys-module.css"
+    />
+    <link
+      rel="stylesheet"
       href="https://edrys-labs.github.io/module/vendor/open-iconic/css/open-iconic.min.css"
     />
 
@@ -53,23 +57,22 @@
   </head>
 
   <body>
-    <header class="header">
-      <span class="title">
+    <header class="edrys-toolbar">
+      <span class="label">
         <span class="oi" data-glyph="lightbulb" aria-hidden="true"></span>
-        Station light
+        Light
       </span>
-      <span class="status">
-        <span class="label">Light</span>
-        <span id="light-status" class="badge wait" role="status">connecting…</span>
-      </span>
+      <span id="light-status" class="edrys-pill" role="status">connecting…</span>
     </header>
 
-    <p class="count">
-      <span id="users-num">–</span>
-      <span id="users-label">users in this station</span>
-    </p>
+    <main>
+      <p class="count">
+        <span id="users-num">–</span>
+        <span id="users-label">users in this station</span>
+      </p>
 
-    <p id="message" class="message" role="alert" hidden></p>
+      <p id="message" class="message" role="alert" hidden></p>
+    </main>
 
     <script src="./src/script.js"></script>
   </body>
