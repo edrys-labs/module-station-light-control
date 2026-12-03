@@ -9,6 +9,10 @@
       name="description"
       content="Switches an Elgato light in a station on while users are in it, through a small light server on the station's machine. <a href='https://github.com/edrys-labs/module-station-light-control' target='_blank'>GitHub</a>"
     />
+    <meta name="description" lang="de" content="Schaltet ein Elgato-Licht in einer Station ein, solange sich jemand darin aufhält, über einen kleinen Lichtserver auf dem Rechner der Station. <a href='https://github.com/edrys-labs/module-station-light-control' target='_blank'>GitHub</a>" />
+    <meta name="description" lang="uk" content="Вмикає світильник Elgato на станції, поки на ній є користувачі, через невеликий сервер світла на комп'ютері станції. <a href='https://github.com/edrys-labs/module-station-light-control' target='_blank'>GitHub</a>" />
+    <meta name="description" lang="ar" content="يشغّل مصباح Elgato في المحطة ما دام فيها مستخدمون، عبر خادم إضاءة صغير على جهاز المحطة. <a href='https://github.com/edrys-labs/module-station-light-control' target='_blank'>GitHub</a>" />
+    <meta name="description" lang="es" content="Enciende una luz Elgato en una estación mientras haya usuarios en ella, mediante un pequeño servidor de luz en el equipo de la estación. <a href='https://github.com/edrys-labs/module-station-light-control' target='_blank'>GitHub</a>" />
     <meta name="show-in" content="station, station-only" />
     <meta
       name="module-config"
@@ -16,19 +20,47 @@
         'stationConfig': {
           'lightIp': {
             'type': 'text',
-            'hint': 'IP address of the Elgato light, e.g. 192.168.1.100'
+            'label': { 'en': 'Light IP', 'de': 'IP des Lichts', 'uk': 'IP світильника', 'ar': 'عنوان IP للمصباح', 'es': 'IP de la luz' },
+            'hint': {
+              'en': 'IP address of the Elgato light, e.g. 192.168.1.100',
+              'de': 'IP-Adresse des Elgato-Lichts, z. B. 192.168.1.100',
+              'uk': 'IP-адреса світильника Elgato, напр. 192.168.1.100',
+              'ar': 'عنوان IP لمصباح Elgato، مثلًا 192.168.1.100',
+              'es': 'Dirección IP de la luz Elgato, p. ej. 192.168.1.100'
+            }
           },
           'serverUrl': {
             'type': 'text',
-            'hint': 'Light server on this station, default http://localhost:3000'
+            'label': { 'en': 'Server URL', 'de': 'Server-URL', 'uk': 'URL сервера', 'ar': 'عنوان الخادم', 'es': 'URL del servidor' },
+            'hint': {
+              'en': 'Light server on this station, default http://localhost:3000',
+              'de': 'Lichtserver auf dieser Station, Standard http://localhost:3000',
+              'uk': 'Сервер світла на цій станції, типово http://localhost:3000',
+              'ar': 'خادم الإضاءة على هذه المحطة، الافتراضي http://localhost:3000',
+              'es': 'Servidor de luz en esta estación, por defecto http://localhost:3000'
+            }
           },
           'brightness': {
             'type': 'number',
-            'hint': 'Brightness when on, 0-100, default 50'
+            'label': { 'en': 'Brightness', 'de': 'Helligkeit', 'uk': 'Яскравість', 'ar': 'السطوع', 'es': 'Brillo' },
+            'hint': {
+              'en': 'Brightness when on, 0-100, default 50',
+              'de': 'Helligkeit im eingeschalteten Zustand, 0-100, Standard 50',
+              'uk': 'Яскравість, коли увімкнено, 0-100, типово 50',
+              'ar': 'السطوع عند التشغيل، 0-100، الافتراضي 50',
+              'es': 'Brillo al encenderse, 0-100, por defecto 50'
+            }
           },
           'temperature': {
             'type': 'number',
-            'hint': 'Colour temperature in Elgato units, 143-344, default 213'
+            'label': { 'en': 'Colour temperature', 'de': 'Farbtemperatur', 'uk': 'Колірна температура', 'ar': 'درجة حرارة اللون', 'es': 'Temperatura de color' },
+            'hint': {
+              'en': 'Colour temperature in Elgato units, 143-344, default 213',
+              'de': 'Farbtemperatur in Elgato-Einheiten, 143-344, Standard 213',
+              'uk': 'Колірна температура в одиницях Elgato, 143-344, типово 213',
+              'ar': 'درجة حرارة اللون بوحدات Elgato، 143-344، الافتراضي 213',
+              'es': 'Temperatura de color en unidades de Elgato, 143-344, por defecto 213'
+            }
           }
         }
       }"
@@ -60,9 +92,9 @@
     <header class="edrys-toolbar">
       <span class="label">
         <span class="oi" data-glyph="lightbulb" aria-hidden="true"></span>
-        Light
+        <span data-i18n="light">Light</span>
       </span>
-      <span id="light-status" class="edrys-pill" role="status">connecting…</span>
+      <span id="light-status" class="edrys-pill" role="status" data-i18n="connecting">connecting…</span>
     </header>
 
     <main>
@@ -74,6 +106,7 @@
       <p id="message" class="message" role="alert" hidden></p>
     </main>
 
+    <script src="./src/i18n.js"></script>
     <script src="./src/script.js"></script>
   </body>
 </html>

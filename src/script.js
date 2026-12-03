@@ -20,7 +20,7 @@ let stationId = null;
 // Last state the light server confirmed; null until the first switch, so a
 // (re)loaded station always sends the current state once
 let lightOn = null;
-// Why the last switch failed, shown to the station
+// Why the last switch failed, shown to the station; a function, so it follows the language
 let error = null;
 let switching = false;
 let lastAttempt = 0;
@@ -32,8 +32,13 @@ Edrys.onReady(() => {
   // server does not mistake the previous page load for a station that left
   stationId = Edrys.username + "-" + Edrys.class_id;
 
+  translatePage();
   sync();
   Edrys.onUpdate(sync);
+  Edrys.onLanguage?.(() => {
+    translatePage();
+    render(countUsers());
+  });
   // retries a failed switch; presence changes arrive through onUpdate
   setInterval(sync, RETRY_INTERVAL);
 
@@ -101,17 +106,21 @@ async function sync() {
       }),
     });
     if (!response.ok) {
-      throw new Error(`it answered ${response.status}`);
+      throw Object.assign(new Error(`it answered ${response.status}`), { status: response.status });
     }
     lightOn = wanted;
     error = null;
     // tell the server at once, so it can turn the light off if the station goes away now
     sendHeartbeat();
   } catch (e) {
-    error =
-      `Could not switch the light: the light server at ${config.serverUrl} ` +
-      `failed (${e.message}). Is it running on this machine and can it reach ${config.lightIp}?`;
-    console.error(error);
+    const { serverUrl, lightIp } = config;
+    error = () =>
+      t("switchFailed", {
+        url: serverUrl,
+        ip: lightIp,
+        reason: e.status ? t("answered", { status: e.status }) : e.message,
+      });
+    console.error(error());
   } finally {
     switching = false;
   }
@@ -121,25 +130,22 @@ async function sync() {
 
 function render(count) {
   usersNum.textContent = count;
-  usersLabel.textContent =
-    count === 1 ? "user in this station" : "users in this station";
+  usersLabel.textContent = usersText(count);
 
   if (Edrys.role !== "station") {
-    showBadge("wait", "station only");
-    showMessage("Only the station switches the light.");
+    showBadge("wait", t("stationOnly"));
+    showMessage(t("stationOnlyNote"));
   } else if (!config.lightIp) {
-    showBadge("wait", "not configured");
-    showMessage(
-      "Set lightIp (the IP address of the Elgato light) in this module's station settings."
-    );
+    showBadge("wait", t("notConfigured"));
+    showMessage(t("notConfiguredNote"));
   } else if (error) {
-    showBadge("error", "error");
-    showMessage(error, true);
+    showBadge("error", t("error"));
+    showMessage(error(), true);
   } else if (lightOn === null) {
-    showBadge("wait", "switching…");
+    showBadge("wait", t("switching"));
     showMessage("");
   } else {
-    showBadge(lightOn ? "on" : "off", lightOn ? "on" : "off");
+    showBadge(lightOn ? "on" : "off", t(lightOn ? "on" : "off"));
     showMessage("");
   }
 }
